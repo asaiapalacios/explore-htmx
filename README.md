@@ -1,9 +1,9 @@
-# explore-htmx-go
+# explore-htmx
 
-Go version of the `explore-htmx` starter using:
+Go version of the `explore-htmx-express` starter using:
 
 - `net/http` for routing + server
-- Home page view template in `views/index.go`
+- Home page HTML template in `views/index.html`, rendered by `views/index.go`
 - Static files from `public/` served at the site root (for example, `/styles.css`)
 - Seed data scaffold in `data/books.go` (kept for later lessons)
 
@@ -39,6 +39,7 @@ This repo includes a minimal Air config in `.air.toml`.
 
 ## Current parity
 
-- `GET /` returns the same starter HTML structure as Node (`createHomePageTemplate` equivalent)
-- HTMX is loaded from the same CDN script in the home page `<head>`
-- Static assets are served from the site root (for example, `/styles.css`)
+- `GET /` serves a "My Reading List" page with placeholder sections for a book list and add-book form
+- HTMX 2.0.8 is loaded from CDN in the home page `<head>`
+- Static assets are served from the site root for all non-root paths (for example, `/styles.css`)
+- `views/index.html` is parsed at startup via `html/template` and executed on each `GET /` request
